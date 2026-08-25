@@ -1,0 +1,412 @@
+/* ========================================
+   MediCare Pro — Estilos Premium
+   Solo complementa Bootstrap 5.3
+   ======================================== */
+
+/* ---------- Fuentes ---------- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0e1a;
+}
+
+.hero-title-font {
+    font-family: 'Playfair Display', serif;
+}
+
+::selection {
+    background: #0dcaf0;
+    color: #fff;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0e1a; }
+::-webkit-scrollbar-thumb { background: #1a3a5c; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #0dcaf0; }
+
+/* ---------- Top Bar ---------- */
+.topbar {
+    background: linear-gradient(135deg, #0a2540, #0f4c81);
+    font-size: 0.82rem;
+}
+
+/* ---------- Navbar ---------- */
+.main-navbar {
+    background: rgba(10, 14, 26, 0.92) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px 0;
+    transition: all 0.3s ease;
+}
+
+.main-navbar.scrolled {
+    background: rgba(10, 14, 26, 0.98) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.brand-icon-box {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #0dcaf0, #0f4c81);
+    color: white;
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.3);
+}
+
+.navbar .nav-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #0dcaf0 !important;
+    background: rgba(13, 202, 240, 0.08);
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+    background: linear-gradient(160deg, #0a0e1a 0%, #0a2540 40%, #0f4c81 70%, #0a0e1a 100%);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(13, 202, 240, 0.1) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(255, 193, 7, 0.07) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.hero-gradient-text {
+    background: linear-gradient(135deg, #0dcaf0, #ffc107);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Stat icon boxes */
+.stat-icon-box {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+/* ---------- Service Cards ---------- */
+.service-card {
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0dcaf0, #ffc107);
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(13, 202, 240, 0.4) !important;
+    box-shadow: 0 0 30px rgba(13, 202, 240, 0.12);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon-box {
+    width: 70px;
+    height: 70px;
+    transition: all 0.35s ease;
+}
+
+.service-card:hover .service-icon-box {
+    background: linear-gradient(135deg, #0dcaf0, #0f4c81) !important;
+    color: white !important;
+    transform: scale(1.1);
+}
+
+/* ---------- Form Card ---------- */
+.form-card {
+    max-width: 900px;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0dcaf0, #ffc107, #0dcaf0);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+    z-index: 1;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Progress Steps */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.step-indicator .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #6c757d;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+.step-indicator .step-text {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.step-indicator.active {
+    background: rgba(13, 202, 240, 0.08);
+    border-color: rgba(13, 202, 240, 0.3);
+}
+
+.step-indicator.active .step-num {
+    background: linear-gradient(135deg, #0dcaf0, #0f4c81);
+    border-color: #0dcaf0;
+    color: white;
+    box-shadow: 0 0 15px rgba(13, 202, 240, 0.4);
+}
+
+.step-indicator.active .step-text {
+    color: #0dcaf0;
+}
+
+.step-indicator.completed {
+    background: rgba(25, 135, 84, 0.08);
+    border-color: rgba(25, 135, 84, 0.3);
+}
+
+.step-indicator.completed .step-num {
+    background: #198754;
+    border-color: #198754;
+    color: white;
+}
+
+.step-indicator.completed .step-text {
+    color: #198754;
+}
+
+.step-line {
+    width: 40px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+}
+
+/* Form Step Animation */
+.form-step {
+    display: none;
+    animation: fadeSlideIn 0.4s ease-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Form controls focus glow */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0dcaf0 !important;
+    box-shadow: 0 0 0 3px rgba(13, 202, 240, 0.2) !important;
+}
+
+.form-control::placeholder {
+    color: #4a5568;
+    opacity: 0.6;
+}
+
+.form-check-input:checked {
+    background-color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(13, 202, 240, 0.2);
+    border-color: #0dcaf0;
+}
+
+/* Validation shake */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.is-invalid {
+    animation: shake 0.4s ease-out;
+}
+
+/* ---------- Success Modal ---------- */
+.success-check-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(25, 135, 84, 0.15);
+    border: 3px solid #198754;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.success-check-circle i {
+    font-size: 2.5rem;
+    color: #198754;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.88rem;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .label {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.detail-row .value {
+    color: #f8f9fa;
+    font-weight: 600;
+}
+
+/* ---------- Buttons hover glow ---------- */
+.btn-info {
+    background: linear-gradient(135deg, #0dcaf0, #0f8bb5) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(13, 202, 240, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(13, 202, 240, 0.4);
+    background: linear-gradient(135deg, #3dd8f5, #0dcaf0) !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #198754, #0f6b3e) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(25, 135, 84, 0.4);
+}
+
+.btn-outline-secondary:hover {
+    border-color: #0dcaf0 !important;
+    color: #0dcaf0 !important;
+    background: rgba(13, 202, 240, 0.05) !important;
+}
+
+/* Footer links hover */
+footer a:hover {
+    color: #0dcaf0 !important;
+}
+
+/* ---------- Contact cards hover ---------- */
+#contacto .card {
+    transition: all 0.35s ease;
+}
+
+#contacto .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(13, 202, 240, 0.4) !important;
+    box-shadow: 0 0 25px rgba(13, 202, 240, 0.1);
+}
+
+/* ---------- Counter animation ---------- */
+.counter {
+    font-family: 'Playfair Display', serif;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+    .topbar {
+        display: none !important;
+    }
+
+    .hero-section .display-4 {
+        font-size: 2rem;
+    }
+
+    .form-card .card-body {
+        padding: 1.25rem !important;
+    }
+
+    .step-line {
+        width: 20px;
+    }
+
+    .step-indicator {
+        padding: 6px 10px;
+    }
+}
+
+/* ---------- Smooth scroll ---------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}

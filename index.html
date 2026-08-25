@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Medico - Sistema de citas médicas. Agende su consulta médica de forma rápida y segura.">
+<title>Medico — Citas Médicas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1A6EFC;--blue-dark:#1358d4;--blue-light:#e8f0fe;--blue-bg:#f0f5ff;--navy:#0b1f42;--tx:#333;--txl:#666;--txm:#999;--bd:#e0e6ef;--ok:#28a745;--no:#dc3545}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Poppins',sans-serif;color:var(--tx);background:#fff}
+::selection{background:var(--blue);color:#fff}
+.navbar{background:#fff;box-shadow:0 2px 20px rgba(0,0,0,.06);padding:12px 0;transition:.3s}
+.navbar.scrolled{box-shadow:0 2px 30px rgba(0,0,0,.1)}
+.navbar-brand{font-weight:700;font-size:1.5rem;color:var(--navy)!important;display:flex;align-items:center;gap:8px}
+.brand-icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+.navbar .nav-link{color:var(--tx)!important;font-weight:500;font-size:.92rem;padding:8px 16px!important;transition:.3s}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--blue)!important}
+.btn-hotline,.btn-pedir{background:var(--blue);color:#fff!important;border:none;border-radius:50px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;transition:.3s;text-decoration:none;display:inline-flex;align-items:center}
+.btn-hotline{padding:10px 24px;font-size:.88rem}
+.btn-pedir{padding:14px 32px;font-size:.95rem;gap:8px;box-shadow:0 4px 15px rgba(26,110,252,.3)}
+.btn-hotline:hover,.btn-pedir:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,110,252,.3);color:#fff}
+.hero{position:relative;background:#fff;padding:60px 0 0;overflow:hidden;min-height:85vh;display:flex;align-items:center}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:#dfe8f7;clip-path:ellipse(80% 100% at 50% 100%);z-index:0}
+.hero .container{position:relative;z-index:1}
+.hero-subtitle{color:var(--blue);font-weight:600;font-size:.95rem;margin-bottom:12px;letter-spacing:.5px}
+.hero h1{font-size:3rem;font-weight:800;color:var(--navy);line-height:1.15;margin-bottom:20px}
+.hero p.lead{color:var(--txl);font-size:1rem;line-height:1.7;max-width:450px;margin-bottom:28px}
+.hero-img{max-width:100%;height:auto;border-radius:16px}
+.services{padding:80px 0}
+.section-badge{color:var(--blue);font-weight:600;font-size:.9rem;letter-spacing:.5px}
+.section-title{font-size:2.2rem;font-weight:700;color:var(--navy)}
+.svc-card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:30px 24px;text-align:center;transition:.3s;height:100%}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 10px 40px rgba(26,110,252,.1);border-color:var(--blue)}
+.svc-icon{width:65px;height:65px;border-radius:14px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.6rem;color:var(--blue);transition:.3s}
+.svc-card:hover .svc-icon{background:var(--blue);color:#fff;transform:scale(1.08)}
+.svc-card h5{font-weight:600;font-size:1rem;color:var(--navy);margin-bottom:8px}
+.svc-card p{color:var(--txl);font-size:.85rem;margin:0;line-height:1.6}
+.appointment{padding:80px 0;background:var(--blue-bg);position:relative}
+.appointment::before{content:'';position:absolute;top:0;left:0;right:0;height:120px;background:#fff;clip-path:ellipse(70% 100% at 50% 0%)}
+.form-card{background:#fff;border-radius:20px;padding:40px;box-shadow:0 10px 50px rgba(0,0,0,.08);border:1px solid var(--bd);position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),#64b5f6,var(--blue))}
+.progress-steps{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:32px;flex-wrap:wrap}
+.p-step{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:50px;background:var(--blue-light);border:2px solid transparent;transition:.3s}
+.p-step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;background:#e0e6ef;color:var(--txm);transition:.3s}
+.p-step-label{font-size:.78rem;font-weight:600;color:var(--txm);transition:.3s}
+.p-step.active{background:rgba(26,110,252,.1);border-color:var(--blue)}
+.p-step.active .p-step-num{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(26,110,252,.3)}
+.p-step.active .p-step-label{color:var(--blue)}
+.p-step.done{background:rgba(40,167,69,.08);border-color:var(--ok)}
+.p-step.done .p-step-num{background:var(--ok);color:#fff}
+.p-step.done .p-step-label{color:var(--ok)}
+.p-line{width:28px;height:2px;background:#ddd;border-radius:2px}
+.fstep{display:none;animation:fadeIn .35s ease}.fstep.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.step-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--blue-light)}
+.step-icon-box{width:48px;height:48px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:1.3rem;flex-shrink:0}
+.step-header h5{font-weight:700;font-size:1.05rem;color:var(--navy);margin:0}
+.step-header small{color:var(--txl);font-size:.82rem}
+.form-label{font-size:.82rem;font-weight:500;color:var(--tx);margin-bottom:5px}
+.form-label i{color:var(--blue);margin-right:4px}
+.form-control,.form-select{background:#fff;border:1.5px solid var(--bd);color:var(--tx);padding:11px 14px;border-radius:10px;font-size:.9rem;font-family:'Poppins',sans-serif;transition:.3s}
+.form-control::placeholder{color:#bbb}
+.form-control:focus,.form-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,252,.12)}
+textarea.form-control{resize:vertical;min-height:55px}
+.form-control.is-invalid,.form-select.is-invalid{border-color:var(--no);animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.invalid-feedback{font-size:.75rem}
+.form-check-input:checked{background-color:var(--blue);border-color:var(--blue)}
+.form-check-input:focus{box-shadow:0 0 0 3px rgba(26,110,252,.15)}
+.form-check-label{font-size:.85rem;color:var(--txl)}
+.radio-group{display:flex;gap:12px}
+.radio-group input[type="radio"]{display:none}
+.radio-group label{background:var(--blue-light);border:2px solid transparent;padding:10px 26px;border-radius:10px;font-size:.9rem;font-weight:500;color:var(--tx);cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:6px}
+.radio-group label:hover{border-color:var(--blue)}
+.radio-group input:checked+label{background:rgba(26,110,252,.1);border-color:var(--blue);color:var(--blue)}
+.insurance-box{background:var(--blue-bg);border:1px solid rgba(26,110,252,.15);border-radius:14px;padding:22px;margin-top:10px;animation:fadeIn .35s ease}
+.info-alert{background:var(--blue-light);border:1px solid rgba(26,110,252,.2);border-radius:10px;padding:12px 16px;font-size:.83rem;color:var(--blue)}
+.form-divider{border-color:var(--bd);margin:16px 0 8px}
+.form-section-label{font-size:.88rem;font-weight:600;color:var(--blue);margin-bottom:10px}
+.terms-link{color:var(--blue);text-decoration:none;font-weight:500}
+.terms-link:hover{text-decoration:underline}
+.step-actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:2px solid var(--blue-light)}
+.btn-next,.btn-prev,.btn-submit{padding:11px 28px;border-radius:50px;font-weight:600;font-size:.9rem;border:none;transition:.3s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:'Poppins',sans-serif}
+.btn-next{background:var(--blue);color:#fff;box-shadow:0 3px 12px rgba(26,110,252,.25)}
+.btn-next:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,110,252,.3)}
+.btn-prev{background:#f5f5f5;color:var(--tx);border:1.5px solid var(--bd)}
+.btn-prev:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.btn-submit{background:var(--ok);color:#fff;box-shadow:0 3px 12px rgba(40,167,69,.25)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(40,167,69,.3);background:#218838}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.modal-content.success-modal{border-radius:20px;border:none;overflow:hidden}
+.success-circle{width:80px;height:80px;border-radius:50%;background:rgba(40,167,69,.1);border:3px solid var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto;animation:popIn .5s cubic-bezier(.68,-.55,.265,1.55)}
+.success-circle i{font-size:2.2rem;color:var(--ok)}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.conf-details{background:var(--blue-bg);border-radius:12px;overflow:hidden}
+.conf-row{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:.85rem}
+.conf-row:last-child{border:none}
+.conf-row .lbl{color:var(--txm)}.conf-row .val{color:var(--navy);font-weight:600}
+.contact{padding:70px 0}
+.contact-card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:30px 22px;text-align:center;transition:.3s;height:100%}
+.contact-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(26,110,252,.1);border-color:var(--blue)}
+.contact-ico{width:55px;height:55px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#fff;font-size:1.2rem}
+.contact-card h5{font-weight:600;font-size:1rem;color:var(--navy);margin-bottom:6px}
+.contact-card p{color:var(--txl);font-size:.85rem;margin:0;line-height:1.6}
+.footer{background:var(--navy);padding:50px 0 0;color:rgba(255,255,255,.7)}
+.footer h6{color:#fff;font-weight:600;font-size:.88rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.footer p{font-size:.85rem;line-height:1.7}
+.footer-links{list-style:none;padding:0}
+.footer-links li{margin-bottom:8px}
+.footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.85rem;transition:.3s}
+.footer-links a:hover{color:var(--blue);padding-left:4px}
+.footer-soc a{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);margin-right:6px;transition:.3s;text-decoration:none}
+.footer-soc a:hover{background:var(--blue);color:#fff;transform:translateY(-3px)}
+.footer-schedule{list-style:none;padding:0}
+.footer-schedule li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.83rem}
+.footer-schedule li:last-child{border:none}
+.footer-schedule .time{color:var(--blue);font-weight:500}
+.footer-bottom{margin-top:30px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+.footer-bottom p{font-size:.8rem;margin:0;color:rgba(255,255,255,.4)}
+@media(max-width:991px){.hero h1{font-size:2.3rem}.form-card{padding:24px}}
+@media(max-width:767px){.hero h1{font-size:1.8rem}.hero{padding:30px 0 0;min-height:auto}.form-card{padding:18px 14px;border-radius:14px}.p-step-label{display:none}.step-actions{flex-direction:column;gap:10px}.step-actions .btn-next,.step-actions .btn-prev,.step-actions .btn-submit{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav"><div class="container">
+<a class="navbar-brand" href="#"><span class="brand-icon"><i class="bi bi-plus-lg"></i></span>Medico</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link" href="#inicio">Hogar</a></li>
+<li class="nav-item"><a class="nav-link" href="#servicios">Acerca De</a></li>
+<li class="nav-item"><a class="nav-link active" href="#citas">Médicos</a></li>
+<li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+</ul>
+<a href="tel:+525512345678" class="btn-hotline"><i class="bi bi-telephone-fill me-1"></i> Línea Directa: 09856</a>
+</div></div></nav>
+
+<section class="hero" id="inicio"><div class="container"><div class="row align-items-center">
+<div class="col-lg-6 mb-4 mb-lg-0">
+<p class="hero-subtitle">Estamos Aquí Para Cuidarte.</p>
+<h1>La Mejor Atención Y El Mejor Médico</h1>
+<p class="lead">Agende su cita médica de forma rápida, segura y sin complicaciones. Contamos con los mejores especialistas y tecnología de vanguardia para su bienestar.</p>
+<a href="#citas" class="btn-pedir">PEDIR HORA <i class="bi bi-arrow-right"></i></a>
+</div>
+<div class="col-lg-6 text-center"><img src="doctor.jpg" alt="Doctora atendiendo paciente" class="hero-img" style="max-height:450px"></div>
+</div></div></section>
+
+<section class="services" id="servicios"><div class="container">
+<div class="text-center mb-5">
+<p class="section-badge mb-2">Nuestros Servicios</p>
+<h2 class="section-title">Especialidades Médicas</h2>
+<p class="text-muted mx-auto" style="max-width:520px">Ofrecemos atención médica integral con los más altos estándares de calidad profesional</p>
+</div>
+<div class="row g-4">
+<div class="col-md-6 col-lg-3"><div class="svc-card"><div class="svc-icon"><i class="bi bi-heart-pulse"></i></div><h5>Cardiología</h5><p>Diagnóstico y tratamiento de enfermedades cardiovasculares</p></div></div>
+<div class="col-md-6 col-lg-3"><div class="svc-card"><div class="svc-icon"><i class="bi bi-eye"></i></div><h5>Oftalmología</h5><p>Cuidado integral de la salud visual y ocular</p></div></div>
+<div class="col-md-6 col-lg-3"><div class="svc-card"><div class="svc-icon"><i class="bi bi-lungs"></i></div><h5>Neumología</h5><p>Especialistas en sistema respiratorio y pulmonar</p></div></div>
+<div class="col-md-6 col-lg-3"><div class="svc-card"><div class="svc-icon"><i class="bi bi-clipboard2-pulse"></i></div><h5>Medicina General</h5><p>Atención primaria y preventiva para toda la familia</p></div></div>
+</div></div></section>
+
+<section class="appointment" id="citas"><div class="container" style="position:relative;z-index:1">
+<div class="row align-items-center mb-5">
+<div class="col-lg-5 mb-4 mb-lg-0 text-center"><img src="appointment.jpg" alt="Agendar cita" style="max-width:90%;border-radius:16px"></div>
+<div class="col-lg-7"><p class="section-badge mb-2">Reservar Cita</p><h2 class="section-title mb-2">Agende Su Consulta Médica</h2><p class="text-muted">Complete el formulario paso a paso. Los campos con <span class="text-danger">*</span> son obligatorios.</p></div>
+</div>
+<div class="form-card mx-auto" style="max-width:900px">
+<div class="progress-steps">
+<div class="p-step active" data-step="1"><span class="p-step-num">1</span><span class="p-step-label">Personal</span></div><div class="p-line"></div>
+<div class="p-step" data-step="2"><span class="p-step-num">2</span><span class="p-step-label">Contacto</span></div><div class="p-line"></div>
+<div class="p-step" data-step="3"><span class="p-step-num">3</span><span class="p-step-label">Seguro</span></div><div class="p-line"></div>
+<div class="p-step" data-step="4"><span class="p-step-num">4</span><span class="p-step-label">Cita</span></div>
+</div>
+<form id="appointmentForm" novalidate>
+<!-- PASO 1 -->
+<div class="fstep active" id="step1">
+<div class="step-header"><div class="step-icon-box"><i class="bi bi-person-vcard"></i></div><div><h5>Datos Personales</h5><small>Información básica del paciente</small></div></div>
+<div class="row g-3">
+<div class="col-md-6"><label for="nombre" class="form-label"><i class="bi bi-person"></i> Nombre(s) <span class="text-danger">*</span></label><input type="text" class="form-control" id="nombre" placeholder="Ej: Juan Carlos" required><div class="invalid-feedback">Ingrese su nombre.</div></div>
+<div class="col-md-6"><label for="apellidos" class="form-label"><i class="bi bi-person"></i> Apellidos <span class="text-danger">*</span></label><input type="text" class="form-control" id="apellidos" placeholder="Ej: Pérez García" required><div class="invalid-feedback">Ingrese sus apellidos.</div></div>
+<div class="col-md-4"><label for="fechaNacimiento" class="form-label"><i class="bi bi-calendar-event"></i> Nacimiento <span class="text-danger">*</span></label><input type="date" class="form-control" id="fechaNacimiento" required><div class="invalid-feedback">Ingrese fecha.</div></div>
+<div class="col-md-4"><label for="genero" class="form-label"><i class="bi bi-gender-ambiguous"></i> Género <span class="text-danger">*</span></label><select class="form-select" id="genero" required><option value="" selected disabled>Seleccione...</option><option>Masculino</option><option>Femenino</option><option>Otro</option><option>Prefiero no decir</option></select><div class="invalid-feedback">Seleccione género.</div></div>
+<div class="col-md-4"><label for="identificacion" class="form-label"><i class="bi bi-card-text"></i> Nº ID <span class="text-danger">*</span></label><input type="text" class="form-control" id="identificacion" placeholder="INE / Pasaporte" required><div class="invalid-feedback">Ingrese ID.</div></div>
+<div class="col-md-6"><label for="estadoCivil" class="form-label"><i class="bi bi-people"></i> Estado Civil</label><select class="form-select" id="estadoCivil"><option value="" selected disabled>Seleccione...</option><option>Soltero(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viudo(a)</option><option>Unión Libre</option></select></div>
+<div class="col-md-6"><label for="ocupacion" class="form-label"><i class="bi bi-briefcase"></i> Ocupación</label><input type="text" class="form-control" id="ocupacion" placeholder="Ej: Ingeniero, Docente..."></div>
+</div>
+<div class="step-actions"><div></div><button type="button" class="btn-next" onclick="nextStep(1)">Siguiente <i class="bi bi-arrow-right"></i></button></div>
+</div>
+<!-- PASO 2 -->
+<div class="fstep" id="step2">
+<div class="step-header"><div class="step-icon-box"><i class="bi bi-geo-alt"></i></div><div><h5>Contacto y Ubicación</h5><small>Dirección y datos de contacto</small></div></div>
+<div class="row g-3">
+<div class="col-md-6"><label for="email" class="form-label"><i class="bi bi-envelope"></i> Correo <span class="text-danger">*</span></label><input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com" required><div class="invalid-feedback">Correo inválido.</div></div>
+<div class="col-md-6"><label for="telefono" class="form-label"><i class="bi bi-telephone"></i> Teléfono <span class="text-danger">*</span></label><input type="tel" class="form-control" id="telefono" placeholder="+52 55 1234 5678" required><div class="invalid-feedback">Ingrese teléfono.</div></div>
+<div class="col-md-6"><label for="telefonoAlt" class="form-label"><i class="bi bi-phone"></i> Tel. Alternativo</label><input type="tel" class="form-control" id="telefonoAlt" placeholder="+52 55 9876 5432"></div>
+<div class="col-md-6"><label for="contactoEmergencia" class="form-label"><i class="bi bi-exclamation-triangle" style="color:#f59e0b"></i> Emergencia <span class="text-danger">*</span></label><input type="text" class="form-control" id="contactoEmergencia" placeholder="Nombre y teléfono" required><div class="invalid-feedback">Ingrese contacto.</div></div>
+<div class="col-12"><hr class="form-divider"><p class="form-section-label"><i class="bi bi-house-door me-1"></i>Dirección</p></div>
+<div class="col-md-8"><label for="calle" class="form-label">Calle y Número <span class="text-danger">*</span></label><input type="text" class="form-control" id="calle" placeholder="Av. Reforma #123" required><div class="invalid-feedback">Ingrese calle.</div></div>
+<div class="col-md-4"><label for="colonia" class="form-label">Colonia <span class="text-danger">*</span></label><input type="text" class="form-control" id="colonia" placeholder="Centro" required><div class="invalid-feedback">Ingrese colonia.</div></div>
+<div class="col-md-4"><label for="ciudad" class="form-label">Ciudad <span class="text-danger">*</span></label><input type="text" class="form-control" id="ciudad" placeholder="Ciudad de México" required><div class="invalid-feedback">Ingrese ciudad.</div></div>
+<div class="col-md-4"><label for="estado" class="form-label">Estado <span class="text-danger">*</span></label><input type="text" class="form-control" id="estado" placeholder="CDMX" required><div class="invalid-feedback">Ingrese estado.</div></div>
+<div class="col-md-4"><label for="codigoPostal" class="form-label">C.P. <span class="text-danger">*</span></label><input type="text" class="form-control" id="codigoPostal" placeholder="06600" required><div class="invalid-feedback">Ingrese C.P.</div></div>
+</div>
+<div class="step-actions"><button type="button" class="btn-prev" onclick="prevStep(2)"><i class="bi bi-arrow-left"></i> Anterior</button><button type="button" class="btn-next" onclick="nextStep(2)">Siguiente <i class="bi bi-arrow-right"></i></button></div>
+</div>
+<!-- PASO 3 -->
+<div class="fstep" id="step3">
+<div class="step-header"><div class="step-icon-box"><i class="bi bi-shield-check"></i></div><div><h5>Seguro Médico</h5><small>Información de cobertura</small></div></div>
+<div class="row g-3">
+<div class="col-12"><label class="form-label"><i class="bi bi-shield"></i> ¿Tiene seguro médico? <span class="text-danger">*</span></label><div class="radio-group mt-1"><input type="radio" name="tieneSeguro" id="seguroSi" value="si" required><label for="seguroSi"><i class="bi bi-check-circle"></i> Sí</label><input type="radio" name="tieneSeguro" id="seguroNo" value="no"><label for="seguroNo"><i class="bi bi-x-circle"></i> No</label></div></div>
+<div class="col-12" id="seguroDetalles" style="display:none"><div class="insurance-box"><div class="row g-3">
+<div class="col-md-6"><label for="aseguradora" class="form-label"><i class="bi bi-building"></i> Aseguradora</label><select class="form-select" id="aseguradora"><option value="" selected disabled>Seleccione...</option><option>IMSS</option><option>ISSSTE</option><option>GNP Seguros</option><option>AXA Seguros</option><option>MetLife</option><option>Mapfre</option><option>Allianz</option><option>Zurich</option><option>Bupa</option><option>Otra</option></select></div>
+<div class="col-md-6"><label for="numPoliza" class="form-label"><i class="bi bi-hash"></i> Nº Póliza</label><input type="text" class="form-control" id="numPoliza" placeholder="POL-123456789"></div>
+<div class="col-md-6"><label for="numAfiliacion" class="form-label"><i class="bi bi-upc-scan"></i> Nº Afiliación</label><input type="text" class="form-control" id="numAfiliacion" placeholder="AF-987654321"></div>
+<div class="col-md-6"><label for="vigenciaSeguro" class="form-label"><i class="bi bi-calendar-check"></i> Vigencia</label><input type="date" class="form-control" id="vigenciaSeguro"></div>
+<div class="col-md-6"><label for="tipoCobertura" class="form-label"><i class="bi bi-layers"></i> Cobertura</label><select class="form-select" id="tipoCobertura"><option value="" selected disabled>Seleccione...</option><option>Básica</option><option>Amplia</option><option>Premium</option><option>Total</option></select></div>
+<div class="col-md-6"><label for="titular" class="form-label"><i class="bi bi-person-check"></i> Titular</label><input type="text" class="form-control" id="titular" placeholder="Si es diferente al paciente"></div>
+</div></div></div>
+<div class="col-12 mt-2"><div class="info-alert"><i class="bi bi-info-circle-fill me-2"></i>Sin seguro, consulte nuestros planes de pago y financiamiento disponibles.</div></div>
+</div>
+<div class="step-actions"><button type="button" class="btn-prev" onclick="prevStep(3)"><i class="bi bi-arrow-left"></i> Anterior</button><button type="button" class="btn-next" onclick="nextStep(3)">Siguiente <i class="bi bi-arrow-right"></i></button></div>
+</div>
+<!-- PASO 4 -->
+<div class="fstep" id="step4">
+<div class="step-header"><div class="step-icon-box"><i class="bi bi-calendar2-heart"></i></div><div><h5>Detalles de la Cita</h5><small>Fecha, hora y especialidad</small></div></div>
+<div class="row g-3">
+<div class="col-md-6"><label for="especialidad" class="form-label"><i class="bi bi-bandaid"></i> Especialidad <span class="text-danger">*</span></label><select class="form-select" id="especialidad" required><option value="" selected disabled>Seleccione...</option><option>Medicina General</option><option>Cardiología</option><option>Dermatología</option><option>Endocrinología</option><option>Gastroenterología</option><option>Ginecología</option><option>Neurología</option><option>Oftalmología</option><option>Ortopedia</option><option>Pediatría</option><option>Neumología</option><option>Urología</option></select><div class="invalid-feedback">Seleccione especialidad.</div></div>
+<div class="col-md-6"><label for="medico" class="form-label"><i class="bi bi-person-badge"></i> Médico</label><select class="form-select" id="medico"><option value="" selected>Sin preferencia</option><option>Dr. García López</option><option>Dra. Martínez Ruiz</option><option>Dr. Hernández Vega</option><option>Dra. Rodríguez Mora</option></select></div>
+<div class="col-md-4"><label for="fechaCita" class="form-label"><i class="bi bi-calendar3"></i> Fecha <span class="text-danger">*</span></label><input type="date" class="form-control" id="fechaCita" required><div class="invalid-feedback">Seleccione fecha.</div></div>
+<div class="col-md-4"><label for="horaCita" class="form-label"><i class="bi bi-clock"></i> Horario <span class="text-danger">*</span></label><select class="form-select" id="horaCita" required><option value="" selected disabled>Seleccione...</option><option>08:00 AM</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option></select><div class="invalid-feedback">Seleccione horario.</div></div>
+<div class="col-md-4"><label for="tipoCita" class="form-label"><i class="bi bi-camera-video"></i> Tipo <span class="text-danger">*</span></label><select class="form-select" id="tipoCita" required><option value="" selected disabled>Seleccione...</option><option>Presencial</option><option>Virtual (Videollamada)</option><option>A Domicilio</option></select><div class="invalid-feedback">Seleccione tipo.</div></div>
+<div class="col-12"><hr class="form-divider"><p class="form-section-label"><i class="bi bi-clipboard2-pulse me-1"></i>Historial y Motivo</p></div>
+<div class="col-12"><label for="motivoConsulta" class="form-label"><i class="bi bi-chat-left-text"></i> Motivo <span class="text-danger">*</span></label><textarea class="form-control" id="motivoConsulta" rows="3" placeholder="Describa brevemente el motivo de su consulta..." required></textarea><div class="invalid-feedback">Describa el motivo.</div></div>
+<div class="col-md-6"><label for="alergias" class="form-label"><i class="bi bi-exclamation-octagon" style="color:#f59e0b"></i> Alergias</label><input type="text" class="form-control" id="alergias" placeholder="Penicilina, Aspirina..."></div>
+<div class="col-md-6"><label for="medicamentos" class="form-label"><i class="bi bi-capsule"></i> Medicamentos</label><input type="text" class="form-control" id="medicamentos" placeholder="Medicamentos actuales..."></div>
+<div class="col-12"><label for="antecedentes" class="form-label"><i class="bi bi-file-earmark-medical"></i> Antecedentes</label><textarea class="form-control" id="antecedentes" rows="2" placeholder="Cirugías previas, enfermedades crónicas..."></textarea></div>
+<div class="col-12 mt-2">
+<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="aceptaTerminos" required><label class="form-check-label" for="aceptaTerminos">Acepto los <a href="#" class="terms-link">Términos</a> y <a href="#" class="terms-link">Política de Privacidad</a>. <span class="text-danger">*</span></label><div class="invalid-feedback">Debe aceptar los términos.</div></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="aceptaNotif"><label class="form-check-label" for="aceptaNotif">Recibir recordatorios por email y SMS.</label></div>
+</div></div>
+<div class="step-actions"><button type="button" class="btn-prev" onclick="prevStep(4)"><i class="bi bi-arrow-left"></i> Anterior</button><button type="submit" class="btn-submit" id="btnSubmit"><i class="bi bi-check-circle"></i> Confirmar Cita <span class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner"></span></button></div>
+</div>
+</form></div></div></section>
+
+<div class="modal fade" id="successModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content success-modal"><div class="modal-body text-center p-5">
+<div class="success-circle"><i class="bi bi-check-lg"></i></div>
+<h3 class="mt-4 mb-2 fw-bold" style="color:var(--navy)">¡Cita Agendada!</h3>
+<p class="text-muted mb-3">Su cita fue registrada exitosamente. Recibirá confirmación por correo.</p>
+<div class="conf-details mb-4" id="confirmationDetails"></div>
+<div class="d-flex gap-3 justify-content-center flex-wrap">
+<button class="btn-pedir" onclick="window.print()" style="padding:10px 24px;font-size:.88rem"><i class="bi bi-printer me-1"></i> Imprimir</button>
+<button class="btn-prev" data-bs-dismiss="modal" onclick="resetForm()" style="border-radius:50px;padding:10px 24px"><i class="bi bi-plus-circle me-1"></i> Nueva Cita</button>
+</div></div></div></div></div>
+
+<section class="contact" id="contacto"><div class="container">
+<div class="text-center mb-5"><p class="section-badge mb-2">Contáctenos</p><h2 class="section-title">Estamos Para Ayudarle</h2></div>
+<div class="row g-4">
+<div class="col-md-4"><div class="contact-card"><div class="contact-ico"><i class="bi bi-geo-alt-fill"></i></div><h5>Dirección</h5><p>Av. Reforma #456, Col. Centro<br>Ciudad de México, CDMX 06600</p></div></div>
+<div class="col-md-4"><div class="contact-card"><div class="contact-ico"><i class="bi bi-telephone-fill"></i></div><h5>Teléfono</h5><p>+52 (55) 1234-5678<br>Emergencias: +52 (55) 9876-5432</p></div></div>
+<div class="col-md-4"><div class="contact-card"><div class="contact-ico"><i class="bi bi-envelope-fill"></i></div><h5>Correo</h5><p>contacto@medico.com<br>citas@medico.com</p></div></div>
+</div></div></section>
+
+<footer class="footer"><div class="container"><div class="row g-4">
+<div class="col-lg-4">
+<div class="d-flex align-items-center gap-2 mb-3"><span class="brand-icon" style="width:34px;height:34px;font-size:.95rem"><i class="bi bi-plus-lg"></i></span><span style="font-weight:700;font-size:1.2rem;color:#fff">Medico</span></div>
+<p style="max-width:260px">Centro médico comprometido con la excelencia en salud. Su bienestar es nuestra prioridad.</p>
+<div class="footer-soc mt-3"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-whatsapp"></i></a></div>
+</div>
+<div class="col-lg-2 col-md-4"><h6>Enlaces</h6><ul class="footer-links"><li><a href="#inicio">Hogar</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#citas">Agendar Cita</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+<div class="col-lg-3 col-md-4"><h6>Especialidades</h6><ul class="footer-links"><li><a href="#">Cardiología</a></li><li><a href="#">Oftalmología</a></li><li><a href="#">Neumología</a></li><li><a href="#">Medicina General</a></li></ul></div>
+<div class="col-lg-3 col-md-4"><h6>Horario</h6><ul class="footer-schedule"><li><span>Lun - Vie</span><span class="time">8:00 AM - 6:00 PM</span></li><li><span>Sábados</span><span class="time">9:00 AM - 2:00 PM</span></li><li><span>Domingos</span><span style="color:#ffc107;font-weight:500">Urgencias</span></li></ul></div>
+</div><div class="footer-bottom"><p>&copy; 2026 Medico. Todos los derechos reservados.</p></div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let cs=1,g=id=>document.getElementById(id),qa=(s,c)=>(c||document).querySelectorAll(s);
+function nextStep(f){if(!validateStep(f))return;cs=f+1;showStep();document.querySelector('.form-card').scrollIntoView({behavior:'smooth',block:'start'})}
+function prevStep(f){cs=f-1;showStep();document.querySelector('.form-card').scrollIntoView({behavior:'smooth',block:'start'})}
+function showStep(){qa('.fstep').forEach(s=>s.classList.remove('active'));g('step'+cs)?.classList.add('active');
+qa('.p-step').forEach(el=>{const s=+el.dataset.step;el.classList.remove('active','done');
+if(s===cs){el.classList.add('active');el.querySelector('.p-step-num').textContent=s}
+else if(s<cs){el.classList.add('done');el.querySelector('.p-step-num').textContent='✓'}
+else el.querySelector('.p-step-num').textContent=s})}
+function validateStep(step){const el=g('step'+step);let v=true;
+qa('[required]',el).forEach(f=>{f.classList.remove('is-invalid');
+if(f.type==='radio'){if(!el.querySelector(`input[name="${f.name}"]:checked`))v=false}
+else if(f.type==='checkbox'){if(!f.checked){v=false;f.classList.add('is-invalid')}}
+else if(!f.value.trim()){v=false;f.classList.add('is-invalid')}
+else if(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)){v=false;f.classList.add('is-invalid')}});
+if(!v){const fi=el.querySelector('.is-invalid');if(fi)fi.focus()}return v}
+document.addEventListener('input',e=>e.target.classList.remove('is-invalid'));
+document.addEventListener('change',e=>e.target.classList.remove('is-invalid'));
+g('appointmentForm').addEventListener('submit',function(e){e.preventDefault();if(!validateStep(4))return;
+const b=g('btnSubmit'),sp=g('submitSpinner');b.disabled=true;sp.classList.remove('d-none');
+setTimeout(()=>{b.disabled=false;sp.classList.add('d-none');
+const st=id=>{const s=g(id);return s.options[s.selectedIndex]?.text||''};
+const conf='MED-'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).substr(2,3).toUpperCase();
+let f=g('fechaCita').value;try{f=new Date(f+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}catch(x){}
+g('confirmationDetails').innerHTML=[['Nº Confirmación',conf,1],['Paciente',g('nombre').value+' '+g('apellidos').value],['Especialidad',st('especialidad')],['Fecha',f],['Horario',st('horaCita')],['Tipo',st('tipoCita')],['Correo',g('email').value],['Teléfono',g('telefono').value]].map(r=>`<div class="conf-row"><span class="lbl">${r[0]}</span><span class="val"${r[2]?' style="color:var(--blue)"':''}>${r[1]}</span></div>`).join('');
+new bootstrap.Modal(g('successModal')).show()},2000)});
+function resetForm(){g('appointmentForm').reset();cs=1;showStep();g('seguroDetalles').style.display='none';qa('.is-invalid').forEach(e=>e.classList.remove('is-invalid'))}
+g('seguroSi').addEventListener('change',()=>g('seguroDetalles').style.display='block');
+g('seguroNo').addEventListener('change',()=>g('seguroDetalles').style.display='none');
+(()=>{const fc=g('fechaCita'),t=new Date;t.setDate(t.getDate()+1);if(fc){fc.min=t.toISOString().split('T')[0];const m=new Date;m.setMonth(m.getMonth()+3);fc.max=m.toISOString().split('T')[0]}const fn=g('fechaNacimiento');if(fn)fn.max=new Date().toISOString().split('T')[0]})();
+window.addEventListener('scroll',()=>g('mainNav')?.classList.toggle('scrolled',window.scrollY>50));
+</script>
+</body>
+</html>
